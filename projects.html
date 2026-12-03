@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ผลงานและโครงงาน | Portfolio ปรัชญา ทองรอด</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { navy: { 50:'#eef3fa', 100:'#d9e4f3', 600:'#2a5a9a', 700:'#1e4478', 800:'#16335c', 900:'#0f2747' }, gold:'#d4a537' },
+      fontFamily: { sans: ['Prompt','sans-serif'] } } } };
+    function imgFallback(el){
+      el.onerror = null;
+      el.src = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="100%" height="100%" fill="#e2e8f0"/><text x="50%" y="50%" text-anchor="middle" fill="#64748b" font-size="28" font-family="sans-serif">Image placeholder</text></svg>');
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="font-sans text-slate-700 bg-white">
+
+  <!-- ===== NAVBAR (เหมือนกันทุกหน้า) ===== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+    <nav class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-bold text-navy-900 text-lg">ปรัชญา <span class="text-navy-600">ทองรอด</span></a>
+      <ul class="hidden md:flex items-center gap-1 ml-auto text-sm font-medium">
+        <li><a href="index.html" class="px-4 py-2 rounded-full text-slate-600 hover:bg-navy-50 hover:text-navy-900">หน้าแรก</a></li>
+        <li><a href="about.html" class="px-4 py-2 rounded-full text-slate-600 hover:bg-navy-50 hover:text-navy-900">ประวัติส่วนตัว</a></li>
+        <li><a href="projects.html" aria-current="page" class="px-4 py-2 rounded-full bg-navy-900 text-white">ผลงาน</a></li>
+        <li><a href="activities.html" class="px-4 py-2 rounded-full text-slate-600 hover:bg-navy-50 hover:text-navy-900">กิจกรรม</a></li>
+        <li><a href="contact.html" class="px-4 py-2 rounded-full text-slate-600 hover:bg-navy-50 hover:text-navy-900">ติดต่อ</a></li>
+      </ul>
+      <button id="menuBtn" class="md:hidden ml-auto p-2 text-navy-900" aria-label="เปิดเมนู">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </nav>
+    <ul id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-2 text-sm font-medium">
+      <li><a href="index.html" class="block py-2 text-slate-600">หน้าแรก</a></li>
+      <li><a href="about.html" class="block py-2 text-slate-600">ประวัติส่วนตัว</a></li>
+      <li><a href="projects.html" class="block py-2 text-navy-900 font-semibold">ผลงาน</a></li>
+      <li><a href="activities.html" class="block py-2 text-slate-600">กิจกรรม</a></li>
+      <li><a href="contact.html" class="block py-2 text-slate-600">ติดต่อ</a></li>
+    </ul>
+  </header>
+
+  <!-- ===== PAGE TITLE ===== -->
+  <section class="bg-navy-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 py-12">
+      <h1 class="text-3xl md:text-4xl font-bold">ผลงานและโครงงาน</h1>
+      <p class="text-navy-100 mt-2">คลิกที่การ์ดเพื่อดูรายละเอียดเพิ่มเติม</p>
+    </div>
+  </section>
+
+  <!-- ===== FILTER ===== -->
+  <section class="max-w-6xl mx-auto px-4 pt-10">
+    <div class="flex flex-wrap gap-2" id="filters">
+      <button data-filter="all" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-navy-900 text-white">ทั้งหมด</button>
+      <button data-filter="academic" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-navy-50 text-navy-900 hover:bg-navy-100">วิชาการ</button>
+      <button data-filter="creative" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-navy-50 text-navy-900 hover:bg-navy-100">กิจกรรม/สร้างสรรค์</button>
+    </div>
+  </section>
+
+  <!-- ===== PROJECT GRID ===== -->
+  <section class="max-w-6xl mx-auto px-4 py-8">
+    <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <article class="card rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition bg-white" data-cat="academic">
+        <!-- เปลี่ยนเป็นรูปหน้าปกผลงานที่ 1: images/project1.jpg -->
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="ระบบรดน้ำพืชอัตโนมัติ" onerror="imgFallback(this)" class="w-full aspect-video object-cover">
+        <div class="p-5">
+          <span class="text-xs font-medium text-navy-600 bg-navy-50 px-3 py-1 rounded-full">วิชาการ</span>
+          <h3 class="mt-3 font-semibold text-navy-900">ระบบรดน้ำพืชอัตโนมัติด้วย IoT</h3>
+          <p class="text-sm text-slate-500 mt-1">ESP32 วัดความชื้นดินและสั่งรดน้ำผ่านมือถือ</p>
+          <button data-id="p1" class="open-modal mt-4 text-sm font-medium text-navy-600 hover:underline">ดูรายละเอียด →</button>
+        </div>
+      </article>
+
+      <article class="card rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition bg-white" data-cat="academic">
+        <!-- เปลี่ยนเป็นรูปหน้าปกผลงานที่ 2: images/project2.jpg -->
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="เว็บแอปจัดการชมรม" onerror="imgFallback(this)" class="w-full aspect-video object-cover">
+        <div class="p-5">
+          <span class="text-xs font-medium text-navy-600 bg-navy-50 px-3 py-1 rounded-full">วิชาการ</span>
+          <h3 class="mt-3 font-semibold text-navy-900">เว็บแอปจัดการงานชมรมโรงเรียน</h3>
+          <p class="text-sm text-slate-500 mt-1">ระบบสมัครสมาชิกและเช็กชื่อกิจกรรมออนไลน์</p>
+          <button data-id="p2" class="open-modal mt-4 text-sm font-medium text-navy-600 hover:underline">ดูรายละเอียด →</button>
+        </div>
+      </article>
+
+      <article class="card rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition bg-white" data-cat="academic">
+        <!-- เปลี่ยนเป็นรูปหน้าปกผลงานที่ 3: images/project3.jpg -->
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="วิเคราะห์ข้อมูล PM2.5" onerror="imgFallback(this)" class="w-full aspect-video object-cover">
+        <div class="p-5">
+          <span class="text-xs font-medium text-navy-600 bg-navy-50 px-3 py-1 rounded-full">วิชาการ</span>
+          <h3 class="mt-3 font-semibold text-navy-900">วิเคราะห์แนวโน้มฝุ่น PM2.5 ในกรุงเทพฯ</h3>
+          <p class="text-sm text-slate-500 mt-1">วิเคราะห์ข้อมูลเปิดย้อนหลัง 3 ปีด้วย Python</p>
+          <button data-id="p3" class="open-modal mt-4 text-sm font-medium text-navy-600 hover:underline">ดูรายละเอียด →</button>
+        </div>
+      </article>
+
+      <article class="card rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition bg-white" data-cat="creative">
+        <!-- เปลี่ยนเป็นรูปหน้าปกผลงานที่ 4: images/project4.jpg -->
+        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=80" alt="สื่อรณรงค์ลดขยะ" onerror="imgFallback(this)" class="w-full aspect-video object-cover">
+        <div class="p-5">
+          <span class="text-xs font-medium text-navy-600 bg-navy-50 px-3 py-1 rounded-full">กิจกรรม/สร้างสรรค์</span>
+          <h3 class="mt-3 font-semibold text-navy-900">แคมเปญสื่อรณรงค์ลดขยะพลาสติก</h3>
+          <p class="text-sm text-slate-500 mt-1">ออกแบบโปสเตอร์และสื่อออนไลน์</p>
+          <button data-id="p4" class="open-modal mt-4 text-sm font-medium text-navy-600 hover:underline">ดูรายละเอียด →</button>
+        </div>
+      </article>
+
+      <article class="card rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition bg-white" data-cat="creative">
+        <!-- เปลี่ยนเป็นรูปหน้าปกผลงานที่ 5: images/project5.jpg -->
+        <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=80" alt="สารคดีสั้น" onerror="imgFallback(this)" class="w-full aspect-video object-cover">
+        <div class="p-5">
+          <span class="text-xs font-medium text-navy-600 bg-navy-50 px-3 py-1 rounded-full">กิจกรรม/สร้างสรรค์</span>
+          <h3 class="mt-3 font-semibold text-navy-900">สารคดีสั้น "ชุมชนริมคลอง"</h3>
+          <p class="text-sm text-slate-500 mt-1">ถ่ายทำและตัดต่อวิดีโอความยาว 8 นาที</p>
+          <button data-id="p5" class="open-modal mt-4 text-sm font-medium text-navy-600 hover:underline">ดูรายละเอียด →</button>
+        </div>
+      </article>
+
+      <article class="card rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition bg-white" data-cat="academic">
+        <!-- เปลี่ยนเป็นรูปหน้าปกผลงานที่ 6: images/project6.jpg -->
+        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80" alt="บทความวิชาการ" onerror="imgFallback(this)" class="w-full aspect-video object-cover">
+        <div class="p-5">
+          <span class="text-xs font-medium text-navy-600 bg-navy-50 px-3 py-1 rounded-full">วิชาการ</span>
+          <h3 class="mt-3 font-semibold text-navy-900">บทความ: AI กับการศึกษาไทย</h3>
+          <p class="text-sm text-slate-500 mt-1">งานเขียนเชิงวิชาการจากโครงงาน IS</p>
+          <button data-id="p6" class="open-modal mt-4 text-sm font-medium text-navy-600 hover:underline">ดูรายละเอียด →</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== MODAL ===== -->
+  <div id="modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto relative">
+      <button id="modalClose" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 shadow text-xl leading-none" aria-label="ปิด">×</button>
+      <img id="modalImg" src="" alt="" class="w-full aspect-video object-cover rounded-t-2xl">
+      <div class="p-6">
+        <span id="modalCat" class="text-xs font-medium text-navy-600 bg-navy-50 px-3 py-1 rounded-full"></span>
+        <h3 id="modalTitle" class="mt-3 text-2xl font-bold text-navy-900"></h3>
+        <p id="modalDesc" class="mt-3 leading-relaxed"></p>
+        <h4 class="mt-5 font-semibold text-navy-900">เครื่องมือ/ทักษะที่ใช้</h4>
+        <p id="modalTools" class="text-sm text-slate-600 mt-1"></p>
+        <h4 class="mt-5 font-semibold text-navy-900">ผลลัพธ์</h4>
+        <p id="modalResult" class="text-sm text-slate-600 mt-1"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER (เหมือนกันทุกหน้า) ===== -->
+  <footer class="bg-navy-900 text-navy-100 mt-8">
+    <div class="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-6 text-sm">
+      <div>
+        <p class="font-bold text-white text-lg">ปรัชญา ทองรอด</p>
+        <p class="mt-2">โรงเรียนเตรียมอุดมศึกษาพัฒนาการรัชดา<br>Student Portfolio สำหรับ TCAS</p>
+      </div>
+      <div>
+        <p class="font-semibold text-white mb-2">เมนู</p>
+        <ul class="space-y-1">
+          <li><a href="index.html" class="hover:text-gold">หน้าแรก</a></li>
+          <li><a href="about.html" class="hover:text-gold">ประวัติส่วนตัว</a></li>
+          <li><a href="projects.html" class="hover:text-gold">ผลงาน</a></li>
+          <li><a href="activities.html" class="hover:text-gold">กิจกรรม</a></li>
+          <li><a href="contact.html" class="hover:text-gold">ติดต่อ</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-semibold text-white mb-2">ติดต่อ</p>
+        <p>prachya.t@example.com<br>081-234-5678</p>
+      </div>
+    </div>
+    <div class="border-t border-white/10 text-center text-xs py-4">© 2026 Prachya Thongrod. All rights reserved.</div>
+  </footer>
+
+  <script>
+    document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('hidden'));
+
+    // ----- ข้อมูลรายละเอียดผลงานสำหรับ Modal -----
+    // เปลี่ยนรูปใน Modal ได้ที่ค่า img ของแต่ละโครงงาน (ควรเป็นไฟล์เดียวกับรูปหน้าปก แต่ความละเอียดสูงกว่า)
+    const projects = {
+      p1: { cat:'วิชาการ',
+        // เปลี่ยนเป็นรูปผลงานขนาดใหญ่ที่ 1: images/project1.jpg
+        img:'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80',
+        title:'ระบบรดน้ำพืชอัตโนมัติด้วย IoT',
+        desc:'ออกแบบระบบรดน้ำสำหรับแปลงผักของโรงเรียน ใช้เซ็นเซอร์วัดความชื้นดินร่วมกับ ESP32 ส่งข้อมูลขึ้นแอปมือถือ และสั่งเปิด-ปิดปั๊มน้ำอัตโนมัติเมื่อดินแห้ง ช่วยประหยัดน้ำและลดภาระครูผู้ดูแล',
+        tools:'ESP32, C++ (Arduino), Blynk, เซ็นเซอร์ความชื้นดิน',
+        result:'ประหยัดน้ำได้ประมาณ 30% ได้รับรางวัลชนะเลิศโครงงานวิทยาศาสตร์ระดับโรงเรียน' },
+      p2: { cat:'วิชาการ',
+        // เปลี่ยนเป็นรูปผลงานขนาดใหญ่ที่ 2: images/project2.jpg
+        img:'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=80',
+        title:'เว็บแอปจัดการงานชมรมโรงเรียน',
+        desc:'พัฒนาเว็บแอปให้นักเรียนสมัครชมรม ดูตารางกิจกรรม และให้หัวหน้าชมรมเช็กชื่อผ่านมือถือ แทนการใช้กระดาษ',
+        tools:'HTML, CSS, JavaScript, Google Apps Script, Google Sheets',
+        result:'มีผู้ใช้งานจริงกว่า 400 คน และโรงเรียนนำไปใช้ต่อในภาคเรียนถัดไป' },
+      p3: { cat:'วิชาการ',
+        // เปลี่ยนเป็นรูปผลงานขนาดใหญ่ที่ 3: images/project3.jpg
+        img:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80',
+        title:'วิเคราะห์แนวโน้มฝุ่น PM2.5 ในกรุงเทพฯ',
+        desc:'รวบรวมข้อมูลคุณภาพอากาศจากแหล่งข้อมูลเปิด วิเคราะห์แนวโน้มรายเดือน และสร้างกราฟเปรียบเทียบพื้นที่ พร้อมข้อเสนอแนะการป้องกันสำหรับนักเรียน',
+        tools:'Python, Pandas, Matplotlib, Google Colab',
+        result:'นำเสนอในงานวันวิชาการโรงเรียน และได้รับคัดเลือกเป็นตัวแทนห้องเรียน' },
+      p4: { cat:'กิจกรรม/สร้างสรรค์',
+        // เปลี่ยนเป็นรูปผลงานขนาดใหญ่ที่ 4: images/project4.jpg
+        img:'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1400&q=80',
+        title:'แคมเปญสื่อรณรงค์ลดขยะพลาสติก',
+        desc:'วางแนวคิดและออกแบบโปสเตอร์ สติกเกอร์ และคลิปสั้นรณรงค์ลดการใช้พลาสติกในโรงอาหาร ร่วมกับเพื่อนในชมรมจิตอาสา',
+        tools:'Canva, Figma, CapCut',
+        result:'ยอดการใช้แก้วพลาสติกในโรงอาหารลดลงอย่างเห็นได้ชัดในช่วง 1 ภาคเรียน' },
+      p5: { cat:'กิจกรรม/สร้างสรรค์',
+        // เปลี่ยนเป็นรูปผลงานขนาดใหญ่ที่ 5: images/project5.jpg
+        img:'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1400&q=80',
+        title:'สารคดีสั้น "ชุมชนริมคลอง"',
+        desc:'เขียนบท ถ่ายทำ และตัดต่อสารคดีเล่าชีวิตผู้คนในชุมชนริมคลองใกล้โรงเรียน สะท้อนวิถีชีวิตและการอนุรักษ์คลอง',
+        tools:'กล้องมิเรอร์เลส, DaVinci Resolve, การสัมภาษณ์',
+        result:'ส่งเข้าประกวดสารคดีเยาวชน ได้รับรางวัลชมเชย' },
+      p6: { cat:'วิชาการ',
+        // เปลี่ยนเป็นรูปผลงานขนาดใหญ่ที่ 6: images/project6.jpg
+        img:'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1400&q=80',
+        title:'บทความ: AI กับการศึกษาไทย',
+        desc:'ศึกษาและเรียบเรียงบทความวิชาการเรื่องโอกาสและความเสี่ยงของการนำ AI มาใช้ในห้องเรียนไทย จากโครงงานรายวิชาการศึกษาค้นคว้าด้วยตนเอง (IS)',
+        tools:'การค้นคว้าวรรณกรรม, การอ้างอิง APA, การเขียนเชิงวิชาการ',
+        result:'ได้คะแนนเต็มในรายวิชา IS และตีพิมพ์ในวารสารโรงเรียน' }
+    };
+
+    const modal = document.getElementById('modal');
+    const mImg = document.getElementById('modalImg');
+    mImg.onerror = () => imgFallback(mImg);
+
+    document.querySelectorAll('.open-modal').forEach(btn => btn.addEventListener('click', () => {
+      const p = projects[btn.dataset.id];
+      mImg.src = p.img; mImg.alt = p.title;
+      document.getElementById('modalCat').textContent = p.cat;
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalDesc').textContent = p.desc;
+      document.getElementById('modalTools').textContent = p.tools;
+      document.getElementById('modalResult').textContent = p.result;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }));
+
+    function closeModal(){ modal.classList.add('hidden'); document.body.style.overflow = ''; }
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // ----- ฟิลเตอร์หมวดหมู่ -----
+    const btns = document.querySelectorAll('.filter-btn');
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(x => x.className = 'filter-btn px-5 py-2 rounded-full text-sm font-medium bg-navy-50 text-navy-900 hover:bg-navy-100');
+      b.className = 'filter-btn px-5 py-2 rounded-full text-sm font-medium bg-navy-900 text-white';
+      document.querySelectorAll('.card').forEach(c => {
+        c.classList.toggle('hidden', b.dataset.filter !== 'all' && c.dataset.cat !== b.dataset.filter);
+      });
+    }));
+  </script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ติดต่อ | Portfolio ปรัชญา ทองรอด</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { navy: { 50:'#eef3fa', 100:'#d9e4f3', 600:'#2a5a9a', 700:'#1e4478', 800:'#16335c', 900:'#0f2747' }, gold:'#d4a537' },
+      fontFamily: { sans: ['Prompt','sans-serif'] } } } };
+    function imgFallback(el){
+      el.onerror = null;
+      el.src = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="100%" height="100%" fill="#e2e8f0"/><text x="50%" y="50%" text-anchor="middle" fill="#64748b" font-size="28" font-family="sans-serif">Image placeholder</text></svg>');
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="font-sans text-slate-700 bg-white">
+
+  <!-- ===== NAVBAR (เหมือนกันทุกหน้า) ===== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+    <nav class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-bold text-navy-900 text-lg">ปรัชญา <span class="text-navy-600">ทองรอด</span></a>
+      <ul class="hidden md:flex items-center gap-1 ml-auto text-sm font-medium">
+        <li><a href="index.html" class="px-4 py-2 rounded-full text-slate-600 hover:bg-navy-50 hover:text-navy-900">หน้าแรก</a></li>
+        <li><a href="about.html" class="px-4 py-2 rounded-full text-slate-600 hover:bg-navy-50 hover:text-navy-900">ประวัติส่วนตัว</a></li>
+        <li><a href="projects.html" class="px-4 py-2 rounded-full text-slate-600 hover:bg-navy-50 hover:text-navy-900">ผลงาน</a></li>
+        <li><a href="activities.html" class="px-4 py-2 rounded-full text-slate-600 hover:bg-navy-50 hover:text-navy-900">กิจกรรม</a></li>
+        <li><a href="contact.html" aria-current="page" class="px-4 py-2 rounded-full bg-navy-900 text-white">ติดต่อ</a></li>
+      </ul>
+      <button id="menuBtn" class="md:hidden ml-auto p-2 text-navy-900" aria-label="เปิดเมนู">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </nav>
+    <ul id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-2 text-sm font-medium">
+      <li><a href="index.html" class="block py-2 text-slate-600">หน้าแรก</a></li>
+      <li><a href="about.html" class="block py-2 text-slate-600">ประวัติส่วนตัว</a></li>
+      <li><a href="projects.html" class="block py-2 text-slate-600">ผลงาน</a></li>
+      <li><a href="activities.html" class="block py-2 text-slate-600">กิจกรรม</a></li>
+      <li><a href="contact.html" class="block py-2 text-navy-900 font-semibold">ติดต่อ</a></li>
+    </ul>
+  </header>
+
+  <!-- ===== PAGE TITLE ===== -->
+  <section class="bg-navy-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 py-12">
+      <h1 class="text-3xl md:text-4xl font-bold">ติดต่อ</h1>
+      <p class="text-navy-100 mt-2">สนใจผลงานหรืออยากสอบถามเพิ่มเติม ติดต่อได้เลยครับ</p>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 py-14 grid md:grid-cols-2 gap-10">
+
+    <!-- ช่องทางติดต่อ -->
+    <div>
+      <h2 class="text-2xl font-bold text-navy-900">ช่องทางการติดต่อ</h2>
+      <ul class="mt-6 space-y-4">
+        <li class="flex items-center gap-4 p-4 rounded-xl bg-navy-50">
+          <span class="text-2xl">✉️</span>
+          <div><p class="text-xs text-slate-500">อีเมล</p><a href="mailto:prachya.t@example.com" class="font-medium text-navy-900 hover:underline">prachya.t@example.com</a></div>
+        </li>
+        <li class="flex items-center gap-4 p-4 rounded-xl bg-navy-50">
+          <span class="text-2xl">📞</span>
+          <div><p class="text-xs text-slate-500">เบอร์โทรศัพท์</p><a href="tel:0812345678" class="font-medium text-navy-900 hover:underline">081-234-5678</a></div>
+        </li>
+        <li class="flex items-center gap-4 p-4 rounded-xl bg-navy-50">
+          <span class="text-2xl">💬</span>
+          <div><p class="text-xs text-slate-500">Line ID</p><p class="font-medium text-navy-900">@prachya.t</p></div>
+        </li>
+        <li class="flex items-center gap-4 p-4 rounded-xl bg-navy-50">
+          <span class="text-2xl">📷</span>
+          <div><p class="text-xs text-slate-500">Instagram</p><a href="https://instagram.com/prachya.t" target="_blank" rel="noopener" class="font-medium text-navy-900 hover:underline">@prachya.t</a></div>
+        </li>
+      </ul>
+
+      <div class="mt-8 flex items-center gap-5">
+        <!-- เปลี่ยนเป็นรูป QR Code Line ของคุณ: images/qrcode.png (ตัวอย่างนี้สร้าง QR จริงจาก api.qrserver.com) -->
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://line.me/ti/p/~prachya.t"
+             alt="QR Code Line" onerror="imgFallback(this)"
+             class="w-36 h-36 aspect-square object-cover rounded-xl border border-slate-200 p-2 bg-white">
+        <p class="text-sm text-slate-500">สแกน QR Code<br>เพื่อเพิ่มเพื่อนใน Line</p>
+      </div>
+    </div>
+
+    <!-- ฟอร์ม -->
+    <div>
+      <h2 class="text-2xl font-bold text-navy-900">ส่งข้อความถึงผม</h2>
+      <form id="contactForm" class="mt-6 space-y-4">
+        <div>
+          <label for="name" class="block text-sm font-medium mb-1">ชื่อ</label>
+          <input id="name" type="text" required class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-navy-600" placeholder="ชื่อ-นามสกุลของคุณ">
+        </div>
+        <div>
+          <label for="email" class="block text-sm font-medium mb-1">อีเมล</label>
+          <input id="email" type="email" required class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-navy-600" placeholder="you@example.com">
+        </div>
+        <div>
+          <label for="message" class="block text-sm font-medium mb-1">ข้อความ</label>
+          <textarea id="message" rows="5" required class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-navy-600" placeholder="พิมพ์ข้อความที่นี่..."></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 text-white font-semibold hover:bg-navy-700 transition">ส่งข้อความ</button>
+        <p id="formOk" class="hidden text-green-700 bg-green-50 rounded-xl p-3 text-sm">ส่งข้อความเรียบร้อยแล้ว ขอบคุณครับ (ตัวอย่าง: ยังไม่ได้เชื่อมระบบส่งจริง)</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER (เหมือนกันทุกหน้า) ===== -->
+  <footer class="bg-navy-900 text-navy-100">
+    <div class="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-6 text-sm">
+      <div>
+        <p class="font-bold text-white text-lg">ปรัชญา ทองรอด</p>
+        <p class="mt-2">โรงเรียนเตรียมอุดมศึกษาพัฒนาการรัชดา<br>Student Portfolio สำหรับ TCAS</p>
+      </div>
+      <div>
+        <p class="font-semibold text-white mb-2">เมนู</p>
+        <ul class="space-y-1">
+          <li><a href="index.html" class="hover:text-gold">หน้าแรก</a></li>
+          <li><a href="about.html" class="hover:text-gold">ประวัติส่วนตัว</a></li>
+          <li><a href="projects.html" class="hover:text-gold">ผลงาน</a></li>
+          <li><a href="activities.html" class="hover:text-gold">กิจกรรม</a></li>
+          <li><a href="contact.html" class="hover:text-gold">ติดต่อ</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-semibold text-white mb-2">ติดต่อ</p>
+        <p>prachya.t@example.com<br>081-234-5678</p>
+      </div>
+    </div>
+    <div class="border-t border-white/10 text-center text-xs py-4">© 2026 Prachya Thongrod. All rights reserved.</div>
+  </footer>
+
+  <script>
+    document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('hidden'));
+
+    // ฟอร์มตัวอย่าง: ยังไม่ส่งข้อมูลจริง
+    // ถ้าต้องการให้ส่งอีเมลได้จริง ให้ใช้บริการอย่าง Formspree / EmailJS แล้วเปลี่ยนส่วนนี้
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('formOk').classList.remove('hidden');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
